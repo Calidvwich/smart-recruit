@@ -1,0 +1,69 @@
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 环境变量与本地配置
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+
+# 日志、临时文件与运行时数据
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# 构建产物与依赖目录
+node_modules/
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+target/
+bin/
+obj/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# 上传文件与本地数据（避免候选人敏感信息进入 Git）
+uploads/
+storage/
+data/
+*.bak
+*.dump
+*.mdf
+*.ndf
+*.ldf
+*.sqlite
+*.sqlite3
+
+# 测试与工具缓存
+.pytest_cache/
+.mypy_cache/
+.cache/
+.eslintcache
+.sass-cache/
+
+# 发布与密钥文件
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+
+# Word 文档（需求文档等本地资料不进入仓库）
+*.docx
+~$*.docx
