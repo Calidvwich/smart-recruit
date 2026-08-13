@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruit · 面试官工作台</title>
+    <link rel="stylesheet" href="./interviewer.css" />
+  </head>
+  <body>
+    <div class="interviewer-shell">
+      <aside class="interviewer-sidebar">
+        <a class="interviewer-brand" href="./index.html"><span>S</span><div><strong>Smart Recruit</strong><small>面试官工作台</small></div></a>
+        <nav class="interviewer-nav" aria-label="面试官导航">
+          <p>工作台</p>
+          <button class="interviewer-nav-item active" data-view="jobs"><span>▱</span> 待筛选职位</button>
+          <button class="interviewer-nav-item" data-view="interviews"><span>◷</span> 我的面试</button>
+          <p>账户</p>
+          <button class="interviewer-nav-item" data-view="account"><span>⚙</span> 账户设置</button>
+        </nav>
+        <div class="interviewer-footer"><div class="interviewer-avatar">刘</div><div><b>刘子昂</b><small>技术面试官</small></div><button id="logout-button" class="logout-button" title="退出登录">↪</button></div>
+      </aside>
+      <main class="interviewer-main">
+        <header class="interviewer-topbar"><div class="crumbs"><span>面试官工作台</span><b>/</b><strong id="crumb">待筛选职位</strong></div><div class="top-actions"><button id="theme-toggle" class="theme-button" aria-label="切换主题">☾</button><button class="top-avatar">刘</button></div></header>
+        <div class="interviewer-content"><section class="page-heading"><div><p class="eyebrow" id="time-label">正在同步东八区时间…</p><h1 id="page-title">待筛选职位</h1><p id="page-description">查看分配给你的筛选任务并推进候选人流程。</p></div></section><div id="interviewer-root"></div></div>
+      </main>
+    </div>
+    <div class="dialog-backdrop" id="interview-dialog" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button class="dialog-close" data-close-dialog>×</button><p class="eyebrow">安排面试</p><h2 id="dialog-title">安排候选人面试</h2><p class="dialog-copy" id="dialog-copy"></p><form id="schedule-form"><label>面试时间<input name="time" type="datetime-local" required /></label><label>面试地点<input name="location" maxlength="500" placeholder="线上填写会议链接，线下填写具体地点" required /></label><div class="form-row"><label>面试方式<select name="mode" required><option value="online">在线</option><option value="offline">线下</option></select></label><label>面试形式<select name="format" required><option value="individual">单独</option><option value="group">小组</option></select></label></div><label>备注（可选）<textarea name="remark" maxlength="1000" rows="3" placeholder="补充面试要求或注意事项"></textarea></label><p class="form-message" id="schedule-message"></p><button class="primary-action" type="submit">确认安排面试</button></form></section></div>
+    <div class="dialog-backdrop" id="reject-dialog" hidden><section class="dialog small-dialog" role="dialog" aria-modal="true"><button class="dialog-close" data-close-reject>×</button><p class="eyebrow">拒绝候选人</p><h2>确认拒绝</h2><p class="dialog-copy" id="reject-copy"></p><label>拒绝原因（可选）<textarea id="reject-reason" maxlength="1000" rows="3" placeholder="仅对内部招聘团队可见"></textarea></label><div class="dialog-actions"><button class="secondary-action" data-close-reject>取消</button><button class="danger-action" id="confirm-reject">确认拒绝</button></div></section></div>
+    <script src="./interviewer.js"></script>
+    <script src="./messages.js"></script>
+  </body>
+</html>

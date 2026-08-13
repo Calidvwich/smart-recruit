@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruit · 申请人门户</title>
+    <link rel="stylesheet" href="./applicant.css" />
+  </head>
+  <body>
+    <div class="portal-shell">
+      <aside class="portal-sidebar">
+        <a class="portal-brand" href="./index.html"><span>S</span><div><strong>Smart Recruit</strong><small>申请人门户</small></div></a>
+        <nav class="portal-nav" aria-label="申请人导航">
+          <p>我的空间</p>
+          <button class="portal-nav-item active" data-view="profile"><span>◎</span> 个人中心</button>
+          <button class="portal-nav-item" data-view="jobs"><span>▱</span> 职位一览</button>
+          <button class="portal-nav-item" data-view="applications"><span>◷</span> 我的投递</button>
+          <p>账户</p>
+          <button class="portal-nav-item" data-view="account"><span>⚙</span> 账户安全</button>
+        </nav>
+        <div class="portal-footer"><div class="applicant-avatar">林</div><div><b>林思远</b><small>求职申请人</small></div><button class="logout-button" id="logout-button" title="退出登录">↪</button></div>
+      </aside>
+      <main class="portal-main">
+        <header class="portal-topbar"><div class="crumbs"><span>申请人门户</span><b>/</b><strong id="portal-crumb">个人中心</strong></div><div class="portal-actions"><button class="theme-button" id="theme-toggle" aria-label="切换主题">☾</button><button class="mini-user">林</button></div></header>
+        <div class="portal-content"><section class="portal-heading"><div><p class="eyebrow" id="portal-time">正在同步东八区时间…</p><h1 id="portal-title">你好，林思远</h1><p id="portal-description">维护个人资料与简历，让机会主动找到你。</p></div></section><div id="applicant-root"></div></div>
+      </main>
+    </div>
+    <div class="dialog-backdrop" id="dialog" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button class="dialog-close" data-close-dialog>×</button><p class="eyebrow">投递确认</p><h2 id="dialog-title">确认投递职位</h2><p class="dialog-copy" id="dialog-copy"></p><div class="resume-choice"><span>PDF</span><div><b id="dialog-resume">尚未上传简历</b><small>将默认使用此简历投递</small></div></div><p class="dialog-message" id="dialog-message"></p><button class="primary-action" id="confirm-apply">确认投递</button></section></div>
+    <script src="./applicant.js"></script>
+    <script src="./messages.js"></script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruit · 招聘工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Smart Recruit</strong>
+            <span>智能招聘工作台</span>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <span class="workspace-dot"></span>
+          <div>
+            <small>当前工作区</small>
+            <b>People Operations</b>
+          </div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <nav class="nav-group" aria-label="主导航">
+          <p>工作台</p>
+          <button class="nav-item active" data-view="overview"><span>⌂</span> 总览</button>
+          <button class="nav-item" data-view="candidates"><span>◎</span> 候选人</button>
+          <button class="nav-item" data-view="jobs"><span>▱</span> 职位管理</button>
+          <button class="nav-item" data-view="interviews"><span>◷</span> 面试日程</button>
+          <p>工具</p>
+          <button class="nav-item" data-view="database"><span>⌘</span> 数据库工作台</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span> 设置</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-line"><i></i> 系统运行正常</div>
+          <div class="user-card">
+            <div class="avatar">陈</div>
+            <div><b>陈晓雯</b><span>招聘负责人</span></div>
+            <span class="more">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Smart Recruit</span><b>/</b><strong id="breadcrumb">总览</strong></div>
+          <div class="top-actions">
+            <button class="icon-button" title="搜索">⌕</button>
+            <button class="icon-button" title="通知">♧<em>3</em></button>
+            <button class="icon-button theme-toggle" id="theme-toggle" title="切换主题" aria-label="切换主题">☾</button>
+            <button class="help-button">?</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow" id="system-time">正在同步东八区时间…</div>
+              <h1 id="page-title">早上好，陈晓雯</h1>
+              <p id="page-description">这里是本周招聘进展的快速概览。</p>
+            </div>
+            <button class="primary-button" id="add-candidate"><span>＋</span> 添加候选人</button>
+          </section>
+
+          <div id="view-root"></div>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="close-modal">×</button>
+        <div class="eyebrow">新建记录</div>
+        <h2 id="modal-title">添加候选人</h2>
+        <p class="modal-subtitle">先记录基础信息，后续可以继续补充简历与面试安排。</p>
+        <form id="candidate-form">
+          <label>姓名<input name="name" placeholder="例如：林思远" required /></label>
+          <div class="form-row"><label>应聘职位<select name="job"><option>高级前端工程师</option><option>产品经理</option><option>数据分析师</option></select></label><label>邮箱<input name="email" type="email" placeholder="name@email.com" required /></label></div>
+          <label>备注<textarea name="remark" rows="3" placeholder="补充候选人的背景信息"></textarea></label>
+          <button class="primary-button full-width" type="submit">保存候选人</button>
+        </form>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

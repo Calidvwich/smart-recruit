@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruit · 候选人管理</title>
+    <link rel="stylesheet" href="./candidates.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header><a href="./index.html">S <strong>Smart Recruit</strong></a><nav><a href="./recruitment.html">职位与投递</a><a href="./admin.html">管理员后台</a><button id="logout">退出登录</button></nav></header>
+      <section class="heading"><div><p>招聘工作台</p><h1>候选人管理</h1><span>录入、搜索、查看与维护候选人基本资料。</span></div><button class="primary" id="new-candidate">+ 新建候选人</button></section>
+      <section class="panel"><div class="toolbar"><input id="search" placeholder="搜索姓名、联系电话或邮箱" /><button id="search-button">搜索</button><span id="total"></span></div><div id="notice" role="status"></div><div class="table-wrap"><table><thead><tr><th>姓名</th><th>联系电话</th><th>邮箱</th><th>性别</th><th>简历</th><th>建档时间</th><th></th></tr></thead><tbody id="candidate-list"></tbody></table></div></section>
+    </main>
+    <dialog id="candidate-dialog"><form method="dialog" id="candidate-form"><header><h2 id="dialog-title">新建候选人</h2><button aria-label="关闭">×</button></header><input type="hidden" name="applicant_id" /><label>姓名<input name="name" maxlength="100" required /></label><label>联系电话<input name="phone" inputmode="numeric" maxlength="30" /></label><label>邮箱<input name="applicant_email" type="email" maxlength="255" /></label><label>性别<select name="gender"><option value="">未说明</option><option value="male">男</option><option value="female">女</option><option value="other">其他</option><option value="unspecified">不说明</option></select></label><p id="form-error"></p><div class="actions"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存</button></div></form></dialog>
+    <script src="./candidates.js"></script>
+  </body>
+</html>

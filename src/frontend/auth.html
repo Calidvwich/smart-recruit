@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruit · 登录</title>
+    <link rel="stylesheet" href="./auth.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-intro">
+        <a class="auth-brand" href="./index.html"><span>S</span><strong>Smart Recruit</strong></a>
+        <div class="intro-copy"><p class="eyebrow">招聘工作台</p><h1>让每一次人才决策<br />都更清晰。</h1><p>统一管理候选人、职位与面试流程。</p></div>
+        <p class="intro-footer">Smart Recruit · 个人测试环境</p>
+      </section>
+      <section class="auth-panel">
+        <div class="theme-row"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">☾</button></div>
+        <div class="form-wrap">
+          <div id="login-view">
+            <p class="eyebrow">欢迎回来</p><h2>登录工作台</h2><p class="subtitle">使用手机号和密码继续。</p>
+            <form id="login-form" novalidate>
+              <label>手机号<input name="phone" inputmode="numeric" autocomplete="tel" placeholder="请输入手机号" required /></label>
+              <label>密码<input name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required /></label>
+              <div class="form-meta"><label class="check"><input type="checkbox" /> <span>保持登录</span></label><a href="#">忘记密码？</a></div>
+              <p class="form-message" id="login-message" aria-live="polite"></p>
+              <button class="auth-submit" type="submit">登录</button>
+            </form>
+            <p class="switch-copy">还没有账号？ <button class="link-button" data-auth-view="register">创建账号</button></p>
+          </div>
+          <div id="register-view" hidden>
+            <p class="eyebrow">创建账号</p><h2>开始使用</h2><p class="subtitle">注册成功后将返回登录页面。</p>
+            <form id="register-form" novalidate>
+              <label>姓名<input name="name" autocomplete="name" placeholder="请输入姓名" required /></label>
+              <label>手机号<input name="phone" inputmode="numeric" autocomplete="tel" placeholder="请输入手机号" required /></label>
+              <label>密码<input name="password" type="password" autocomplete="new-password" placeholder="至少 8 位，含字母和数字" required /></label>
+              <label>确认密码<input name="confirmPassword" type="password" autocomplete="new-password" placeholder="再次输入密码" required /></label>
+              <p class="form-message" id="register-message" aria-live="polite"></p>
+              <button class="auth-submit" type="submit">注册账号</button>
+            </form>
+            <p class="switch-copy">已有账号？ <button class="link-button" data-auth-view="login">返回登录</button></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./auth.js"></script>
+  </body>
+</html>

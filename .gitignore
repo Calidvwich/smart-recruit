@@ -35,6 +35,9 @@ bin/
 obj/
 venv/
 .venv/
+.venv-cpython/
+__pycache__/
+*.py[cod]
 __pycache__/
 *.py[cod]
 
@@ -67,3 +70,9 @@ data/
 # Word 文档（需求文档等本地资料不进入仓库）
 *.docx
 ~$*.docx
+
+# 本地测试凭据
+pswd.md
+
+# 本地数据库运行/备份文件
+database/local/
