@@ -57,6 +57,7 @@ data/
 .pytest_cache/
 .mypy_cache/
 .cache/
+.venv-ai/
 .eslintcache
 .sass-cache/
 
@@ -76,3 +77,16 @@ pswd.md
 
 # 本地数据库运行/备份文件
 database/local/
+.runtime/
+src/sync/lib/
+
+# 本地测试简历 PDF
+testfiles/
+
+# AI model weights and local service markers
+*.gguf
+*.onnx
+*.safetensors
+.ollama/
+*.pid
+*.lock
